@@ -1,46 +1,46 @@
-# Aile Göç Hikâyesi
+# Family Migration Story
 
-**Soy ağacınızı verin; Claude atalarınızın yaşadığı her yeri kendi döneminde araştırsın, kaynaklı bir rapor yazsın ve ailenizin göçünü Türkçe seslendirmeli bir harita videosuyla anlatsın.**
+**Provide your family tree and let Claude research every place your ancestors lived in its historical context, write a report with sources, and tell your family's migration story through a narrated map video in Turkish.**
 
-`family-migration-story`, [Claude Code](https://code.claude.com) için bir skill ve plugin'dir. Girdi olarak e-Devlet "Alt-Üst Soy Bilgisi" PDF'ini, MyHeritage / Ancestry / FamilySearch'ten alınmış bir GEDCOM dosyasını ya da elle yazılmış bir listeyi kabul eder.
+`family-migration-story` is a skill and plugin for [Claude Code](https://code.claude.com). It accepts a Turkish e-Devlet "Alt-Üst Soy Bilgisi" (ancestry information) PDF, a GEDCOM file exported from MyHeritage / Ancestry / FamilySearch, or a handwritten list.
 
-![Örnek videodan: Selanik'ten İzmir'e mübadele yolu](docs/ornek-rota.gif)
+![From the example video: the population exchange route from Thessaloniki to İzmir](docs/ornek-rota.gif)
 
-<sub>Yukarıdaki görüntüler aşağıdaki uydurma "Örnek ailesi"nden alındı. Kişiler kurgusaldır; yerler, tarihler ve kaynaklar gerçektir.</sub>
+<sub>The images above come from the fictional Örnek family described below. The people are fictional; the places, dates and sources are real.</sub>
 
-## Ne üretir?
+## What does it produce?
 
-1. **Araştırma dosyası** (`research/dossier.json`): Ailenin yaşadığı her yer, ailenin orada bulunduğu yıllar için araştırılır. Kaynaklar arasında Osmanlı arşiv kataloğu, salnameler, nüfus sayımları, Wikidata, akademik makaleler (OpenAlex, Crossref, DergiPark) ve dijitalleştirilmiş kitaplar (Internet Archive, HathiTrust) var. Her bulgu kaynağıyla ve bir güven derecesiyle yazılır.
-2. **HTML rapor** (`report.html`), şunları içerir:
-   - köken dağılımı
-   - kuşak kuşak kişiler
-   - her yerin o zamanı ve bugünü
-   - aile olaylarıyla dünya olaylarını birleştiren zaman çizelgesi
-   - açık sorular
-   - kaynakça
-3. **Harita videosu** (`video/out/*.mp4`), [Remotion](https://www.remotion.dev) ile hazırlanır:
-   - Anne ve baba tarafları ayrı ayrı değil, tek bir zaman çizgisinde iç içe anlatılır.
-   - Göç yolları haritada çizilir ve dönem fotoğrafları gösterilir.
-   - Savaşlar, antlaşmalar, mübadele ve Soyadı Kanunu gibi dünya ve Türkiye olayları hikâyeye katılır.
-   - Seslendirme bilgisayarınızda yapılır; Türkçe için [yazgi-tts](https://huggingface.co/erkamk/yazgi-tts-1) kullanılır.
+1. **Research dossier** (`research/dossier.json`): Each place where the family lived is researched for the years the family spent there. Sources include the Ottoman archive catalogue, provincial yearbooks (salnames), censuses, Wikidata, academic papers (OpenAlex, Crossref, DergiPark), and digitised books (Internet Archive, HathiTrust). Every finding is recorded with its sources and a confidence grade.
+2. **HTML report** (`report.html`), containing:
+   - ancestry distribution
+   - people grouped by generation
+   - each place then and now
+   - a timeline combining family events with world events
+   - open questions
+   - bibliography
+3. **Map video** (`video/out/*.mp4`), created with [Remotion](https://www.remotion.dev):
+   - The maternal and paternal branches are interleaved in a single timeline rather than told separately.
+   - Migration routes are drawn on a map and period photographs are displayed.
+   - World and Turkish events, including wars, treaties, the population exchange and the Surname Law, are woven into the story.
+   - Narration is generated on your computer; Turkish uses [yazgi-tts](https://huggingface.co/erkamk/yazgi-tts-1).
 
-## Önerilen model: Claude Opus 5.5, effort `xhigh`
+## Recommended model: Claude Opus 5.5, effort `xhigh`
 
-Bu skill uzun ve çok adımlı bir iş yapar: onlarca kaynak okur, yüzlerce araç çağrısı yapar, bulguları derecelendirir, sonra hikâyeyi ve videoyu kurup kontrol eder. En iyi sonucu **Claude Opus 5.5** ve **xhigh** effort ile verir. Daha küçük bir model ya da daha düşük effort daha az kaynak okur ve daha yüzeysel bir araştırma çıkarır.
+This skill performs a long, multi-step task: it reads dozens of sources, makes hundreds of tool calls, grades findings, then builds and checks the story and video. The upstream project recommends **Claude Opus 5.5** with **xhigh** effort for the best results. A smaller model or lower effort reads fewer sources and produces shallower research.
 
-Claude Code'u bu ayarlarla başlatın:
+Start Claude Code with these settings:
 
 ```bash
 claude --model claude-opus-5-5 --effort xhigh
 ```
 
-Açık bir oturumda aynı ayarı `/model claude-opus-5-5` ve ardından `/effort xhigh` ile yapabilirsiniz. Opus 5.5 güncel bir Claude Code ister; gerekirse önce `claude update` çalıştırın.
+In an open session, you can achieve the same settings with `/model claude-opus-5-5` followed by `/effort xhigh`. Opus 5.5 requires an up-to-date version of Claude Code; run `claude update` first if necessary.
 
-Skill'in kendi ayarlarında da `model: claude-opus-5-5` ve `effort: xhigh` var. Bu yüzden `/family-migration-story` diye çağırdığınızda Claude Code o tur için bu modeli ve effort'u kullanır. Hesabınızda bu model açık değilse oturumunuzdaki modelle devam eder; o durumda elinizdeki en güçlü modeli ve en yüksek effort'u seçin.
+The skill itself specifies `model: claude-opus-5-5` and `effort: xhigh`. When invoked with `/family-migration-story`, Claude Code uses that model and effort for the turn. If the model is unavailable on your account, it continues with the session's model; in that case, select the most capable model and highest effort available to you.
 
-## Kurulum
+## Installation
 
-Terminalde iki komut:
+Run these two commands in a terminal:
 
 ```bash
 claude plugin marketplace add f/family-migration-story
@@ -50,16 +50,16 @@ claude plugin marketplace add f/family-migration-story
 claude plugin install family-migration-story@family-migration-story
 ```
 
-Ya da açık bir Claude Code oturumunda:
+Alternatively, in an open Claude Code session:
 
 ```text
 /plugin marketplace add f/family-migration-story
 /plugin install family-migration-story@family-migration-story
 ```
 
-Kurulumdan sonra Claude Code'u yeniden başlatın ya da oturumda `/reload-plugins` yazın.
+After installation, restart Claude Code or enter `/reload-plugins` in the session.
 
-Güncellemek ve kaldırmak için:
+To update and uninstall:
 
 ```bash
 claude plugin update family-migration-story@family-migration-story
@@ -69,69 +69,71 @@ claude plugin update family-migration-story@family-migration-story
 claude plugin uninstall family-migration-story@family-migration-story
 ```
 
-Plugin sistemi yerine yalnızca skill klasörünü kullanmak isterseniz:
+If you prefer to use only the skill directory instead of the plugin system:
 
 ```bash
 git clone https://github.com/f/family-migration-story.git && cp -R family-migration-story/skills/family-migration-story ~/.claude/skills/
 ```
 
-### Gereksinimler
+These installation commands refer to the original upstream project.
 
-| Ne için | Gereken |
+### Requirements
+
+| Purpose | Requirements |
 |---|---|
-| Her şey | Güncel Claude Code, web araması açık |
-| e-Devlet PDF'i okumak | [uv](https://docs.astral.sh/uv/) (pypdf'i geçici olarak kurar) |
-| Araştırma ve rapor | Python 3.10+ (yalnızca standart kütüphane) |
-| Video | Node.js 20+, ffmpeg/ffprobe, uv ve yaklaşık 5 GB boş disk |
+| Everything | Up-to-date Claude Code with web search enabled |
+| Reading e-Devlet PDFs | [uv](https://docs.astral.sh/uv/) (temporarily installs pypdf) |
+| Research and reporting | Python 3.10+ (standard library only) |
+| Video | Node.js 20+, ffmpeg/ffprobe, uv and approximately 5 GB of free disk space |
 
-Video için gereken modeller ilk kullanımda bir kez indirilir:
-- yazgi-tts modeli (~1,2 GB)
-- doğrulama için faster-whisper (~0,5 GB)
-- Remotion'ın kullandığı tarayıcı
+The models and browser required for video generation are downloaded once on first use:
+- yazgi-tts model (~1.2 GB)
+- faster-whisper for verification (~0.5 GB)
+- the browser used by Remotion
 
-Skill macOS'ta geliştirildi ve denendi. Türkçe dışındaki dillerde macOS'un kendi sesleri (`say`) kullanılır.
+The skill was developed and tested on macOS. Languages other than Turkish use the built-in macOS voices (`say`).
 
-## Kullanım
+## Usage
 
-Soy ağacınızı Claude Code'a verin ve ne istediğinizi yazın:
+Provide your family tree to Claude Code and describe what you want:
 
-- "Ekteki e-Devlet soy ağacımı araştır; kaynaklı bir rapor ve Türkçe seslendirmeli bir harita videosu hazırla."
-- "MyHeritage'tan aldığım `family.ged` dosyasındaki ailemin nereden geldiğini araştır, kaynaklı rapor yaz. Video şimdilik gerekmiyor."
-- "Anneannemin ailesi 1924'te Kavala'dan gelmiş, babamın tarafı Rize'den. Elimde bu isimler ve doğum yılları var, bir göç videosu yapalım."
+- "Research my attached e-Devlet family tree and prepare a report with sources and a map video with Turkish narration."
+- "Research where my family came from using the `family.ged` file I exported from MyHeritage. Write a report with sources. No video is needed for now."
+- "My maternal grandmother's family came from Kavala in 1924, and my father's side is from Rize. I have these names and birth years; let's make a migration video."
 
-Skill'i doğrudan çağırmak için `/family-migration-story` yazabilirsiniz.
+You can invoke the skill directly with `/family-migration-story`.
 
-**e-Devlet PDF'i nasıl alınır?**
-1. turkiye.gov.tr'de "Alt-Üst Soy Bilgisi Sorgulama" hizmetini açın.
-2. Belgeyi oluşturup PDF olarak indirin.
-3. PDF'i sohbete sürükleyin.
+**How do I obtain an e-Devlet PDF?**
+1. Open the "Alt-Üst Soy Bilgisi Sorgulama" (Ancestry Information Inquiry) service on turkiye.gov.tr.
+2. Generate the document and download it as a PDF.
+3. Drag the PDF into the conversation.
 
-### Aşamalar
+### Phases
 
-Her aşama bir sonraki aşamanın okuduğu dosyaları bırakır. İş herhangi bir aşamada durup sonra kaldığı yerden devam edebilir.
+Each phase produces files that the next phase reads. Work can stop at any phase and resume later.
 
-| Aşama | Ne olur | Çıktı |
+| Phase | What happens | Output |
 |---|---|---|
-| 0. Kayıt | Soy ağacı tek bir biçime çevrilir ve doğrulanır. Ailede anlatılan hikâyeler (bir vapur, bir sandık, neden göçüldüğü) sorulur. | `familytree.json` |
-| 1. Araştırma | Her yer, ailenin orada yaşadığı yıllar için araştırılır. Bulgular kaynaklı ve dereceli olarak yazılır. Dünya olayları ve "aynanın öbür yüzü" (örneğin mübadelede o köyden kimin gittiği) de eklenir. | `research/dossier.json` |
-| 2. Rapor | Bulgular okunur bir rapora dönüşür. Size gösterilir; eksik ya da yanlış bir şey var mı diye sorulur. | `report.html` |
-| 3. Hikâye | Sahneler yazılır: tek zaman çizgisi, kollar arasında "o sırada…" geçişleri, bölüm kartları. Seslendirmeden önce taslak size gösterilir. | `video/src/data/story.json` |
-| 4. Video | Seslendirme yerelde yapılır ve her cümle yerel konuşma tanımayla kontrol edilir. Ardından video render edilir; ses düzeyi ve yazı titremesi kontrol edilir. | 1080p ve 720p `.mp4` |
+| 0. Intake | The family tree is converted to a common format and validated. Family stories (a ship, a trunk, why the family migrated) are requested. | `familytree.json` |
+| 1. Research | Each place is researched for the years the family lived there. Findings are recorded with sources and confidence grades. World events and the "other side of the mirror" (for example, who left that village during the population exchange) are included. | `research/dossier.json` |
+| 2. Report | Findings become a readable report. It is shown to you, and you are asked whether anything is missing or incorrect. | `report.html` |
+| 3. Story | Scenes are written: a single timeline, "meanwhile…" transitions between branches, and chapter cards. The outline is shown to you before narration is generated. | `video/src/data/story.json` |
+| 4. Video | Narration is generated locally and every sentence is checked using local speech recognition. The video is rendered, then audio levels and text jitter are checked. | 1080p and 720p `.mp4` |
 
-### Güven dereceleri
+### Confidence grades
 
-Her bulgu bir derece taşır. Anlatımdaki ifade de bu dereceye göre seçilir:
+Each finding has a confidence grade. The wording in the narration is chosen accordingly:
 
-| Derece | Anlamı | Videoda nasıl söylenir |
+| Grade | Meaning | How it is expressed in the video |
 |---|---|---|
-| belgeli | Birincil ya da güvenilir ikincil kaynakta açıkça geçiyor | Düz cümleyle |
-| olası | Kaynaklar güçlü biçimde işaret ediyor | "büyük olasılıkla", "kayıtlar … gösteriyor" |
-| aile anlatısı | Ailede ya da köyde anlatılıyor, belgelenmedi | "ailede anlatılana göre" |
-| tahmin | Makul ama kanıtsız | "belki de", "… olabilir" |
+| documented | Explicitly stated in a primary or reliable secondary source | Stated directly |
+| probable | Strongly supported by the sources | "most likely", "the records indicate…" |
+| tradition | Told within the family or village, but not documented | "according to family tradition" |
+| speculative | Plausible but unsupported by evidence | "perhaps", "may have…" |
 
-## Örnek: Örnek ailesi (uydurma)
+## Example: the Örnek family (fictional)
 
-Bu aile tamamen uydurmadır ve skill'in içinde [`assets/example/`](skills/family-migration-story/assets/example) klasöründe durur. Yerler, tarihler ve kaynaklar gerçektir.
+This family is entirely fictional and is included in the skill's [`assets/example/`](skills/family-migration-story/assets/example) directory. The places, dates and sources are real.
 
 ```mermaid
 flowchart BT
@@ -146,39 +148,39 @@ flowchart BT
   deniz["Deniz Örnek<br/>1992, Kadıköy"]
 ```
 
-Bilinenler bu kadar: doğum yerleri, yıllar ve ailede anlatılan tek bir cümle:
+This is all that is known: birthplaces, years and a single sentence passed down in the family:
 
-> "1924'te tek bir sandıkla bir vapura binip İzmir'e gelmişler."
+> "In 1924, they boarded a steamship with a single trunk and came to İzmir."
 
-Deniz şunu yazıyor:
+Deniz writes:
 
-> Bu soy ağacından Türkçe seslendirmeli bir göç videosu ve kaynaklı bir rapor hazırla. Anne ve baba tarafını tarih sırasıyla karışık anlat.
+> Prepare a migration video with Turkish narration and a report with sources from this family tree. Interleave the maternal and paternal branches in chronological order.
 
-**Araştırmanın bulduğu** (her biri raporda kaynağıyla):
-- **Selanik:** Yüzyıl başında Selanik'in en kalabalık topluluğu Yahudilerdi; şehirde Müslümanlar, Rumlar ve Bulgarlar da yaşıyordu. *(belgeli)*
-- **Balkan Savaşı:** Yunan ordusu 8 Kasım 1912'de şehre girdi. Ali o sırada 17 yaşındaydı ve doğduğu şehir artık başka bir devletindi. *(belgeli)*
-- **Büyük yangın:** 18 Ağustos 1917'deki yangın şehrin tarihî merkezinin büyük bölümünü yaktı. *(belgeli)*
-- **Mübadele:** 30 Ocak 1923'te Lozan'da imzalanan sözleşmeyle Yunanistan'daki Müslümanlar ile Türkiye'deki Rumlar yer değiştirdi. *(belgeli)*
-- **Vapur ve sandık:** Ailenin vapur ve sandık hikâyesi aile anlatısı olarak kalıyor. Videoda da öyle söyleniyor: "Ailede anlatılana göre…" *(aile anlatısı)*
-- **Soyadı:** 1934'teki Soyadı Kanunu'yla aile "Örnek" soyadını alıyor. *(belgeli)*
+**Research findings** (each with its sources in the report):
+- **Thessaloniki (Selanik):** At the beginning of the century, Jews were the city's largest community; Muslims, Greeks and Bulgarians also lived there. *(documented)*
+- **Balkan War:** The Greek army entered the city on 8 November 1912. Ali was 17 at the time, and his birthplace now belonged to another state. *(documented)*
+- **Great Fire:** The fire of 18 August 1917 destroyed much of the city's historic centre. *(documented)*
+- **Population exchange:** Under the convention signed in Lausanne on 30 January 1923, Muslims in Greece and Greeks in Turkey were exchanged. *(documented)*
+- **Steamship and trunk:** The family's story about the ship and trunk remains family tradition. The video introduces it accordingly: "According to family tradition…" *(tradition)*
+- **Surname:** Under the 1934 Surname Law, the family takes the surname "Örnek". *(documented)*
 
-**Rapor:**
+**Report:**
 
-![Örnek rapor: köken dağılımı, kişiler ve yerlerin tarihi](docs/ornek-rapor.jpg)
+![Example report: ancestry distribution, people and the history of places](docs/ornek-rapor.jpg)
 
-**Video** (8 sahne, 18 cümle, 2 dakika 15 saniye). [Videonun tamamını sesiyle izleyin (720p, 5,2 MB)](https://github.com/f/family-migration-story/releases/download/v1.0.0/ornek-aile-720p.mp4).
+**Video** (8 scenes, 18 sentences, 2 minutes and 15 seconds). [Watch the full video with audio (720p, 5.2 MB)](https://github.com/f/family-migration-story/releases/download/v1.0.0/ornek-aile-720p.mp4).
 
 | | |
 |---|---|
-| ![1895, Selanik](docs/ornek-selanik.jpg) | ![1923-1924, mübadele yolu](docs/ornek-mubadele.jpg) |
-| **1895 · Bir liman kenti.** Hikâye Selanik'te başlar; dönem fotoğrafı ve aile bilgileri ekrana gelir. | **1923-1924 · Bir vapur, bir sandık.** Lozan'daki sözleşme ve ailenin İzmir'e uzanan, temsilî olarak çizilmiş yolu. |
-| ![1935, Of](docs/ornek-of.jpg) | ![1895-bugün, bütün aile](docs/ornek-hepsi.jpg) |
-| **1935 · O sırada Karadeniz'de.** Anlatım öbür kola geçer: annenin babası Mehmet Of'ta doğar. | **1895-bugün · Bir harita, bir aile.** Bütün yollar ve köken dağılımı bir arada. |
+| ![1895, Thessaloniki](docs/ornek-selanik.jpg) | ![1923-1924, population exchange route](docs/ornek-mubadele.jpg) |
+| **1895 · A port city.** The story begins in Thessaloniki; a period photograph and family information appear on screen. | **1923-1924 · A steamship, a trunk.** The Lausanne convention and the family's representative route to İzmir. |
+| ![1935, Of](docs/ornek-of.jpg) | ![1895-present, the whole family](docs/ornek-hepsi.jpg) |
+| **1935 · Meanwhile, on the Black Sea.** The narration switches branches: the maternal grandfather Mehmet is born in Of. | **1895-present · One map, one family.** All routes and the ancestry distribution together. |
 
-Örneği kendi bilgisayarınızda üretmek kurulumu da sınar; birkaç dakika sürer:
+Generating the example on your computer also tests the installation and takes a few minutes:
 
 ```bash
-SKILL=~/.claude/skills/family-migration-story   # plugin kurduysanız: Claude'a skill klasörünün yolunu sorun
+SKILL=~/.claude/skills/family-migration-story   # if installed as a plugin: ask Claude for the path to the skill directory
 zsh $SKILL/scripts/new_project.sh /tmp/ornek/video && cd /tmp/ornek/video
 cp $SKILL/assets/example/video-data/*.json src/data/
 python3 -I $SKILL/scripts/research/commons_fetch.py $SKILL/assets/example/images.tsv public/img src/data/credits.json
@@ -186,52 +188,52 @@ zsh $SKILL/scripts/setup_tts.sh
 npm run geo && npm run vo -- --engine yazgi && npm run check && npm run render
 ```
 
-## Gizlilik
+## Privacy
 
-Soy ağaçları yaşayan insanların adlarını, doğum tarihlerini ve yerlerini içerir. Skill bunları şöyle korur:
+Family trees contain the names, birth dates and birthplaces of living people. The skill is designed to protect them as follows:
 
-- **Aramalarda isim kullanılmaz.** Web aramaları, arşiv ve makale API'leri ile görsel aramaları yalnızca yer, yıl ve konu içerir.
-- **Ses yerelde üretilir ve yerelde kontrol edilir.** Seslendirme (yazgi-tts, macOS `say`) ve konuşma tanıma (faster-whisper) bilgisayarınızda çalışır; anlatım bir bulut ses servisine gönderilmez.
-- **Çıktılar yerel kalır.** Rapor ve video bilgisayarınızda dosya olarak durur; siz istemedikçe hiçbir yere yüklenmez.
-- **İsimle kayıt araması sizin onayınızla yapılır.** Yolcu listeleri, arşiv isim dizinleri ve FamilySearch gibi aramalar yalnızca açıkça izin verirseniz yapılır.
+- **Names are not used in searches.** Web searches, archive and academic paper APIs, and image searches contain only places, years and topics.
+- **Audio is generated and checked locally.** Narration (yazgi-tts, macOS `say`) and speech recognition (faster-whisper) run on your computer; narration is not sent to a cloud speech service.
+- **Outputs remain local.** The report and video remain files on your computer and are not uploaded unless you request it.
+- **Name-based record searches require your approval.** Searches of passenger lists, archive name indexes and services such as FamilySearch are performed only with your explicit permission.
 
-Soy ağacınız, Claude ile yaptığınız konuşmanın bir parçası olarak işlenir. Yukarıdaki kurallar, verinin bu konuşmanın dışına (arama motorlarına, arşivlere, ses servislerine) çıkmamasını sağlar.
+Your family tree is processed as part of your conversation with Claude. The rules above are intended to prevent disclosure of family data beyond that conversation (to search engines, archives or speech services).
 
-## Klasör yapısı
+## Directory structure
 
 ```text
-.claude-plugin/          plugin ve marketplace tanımı
+.claude-plugin/          plugin and marketplace definitions
 skills/family-migration-story/
-  SKILL.md               iş akışı (Claude'un okuduğu talimatlar)
-  references/            araştırma rehberi, bölgelere göre arşivler, hikâye ve video rehberi, veri biçimleri
-  scripts/               e-Devlet ve GEDCOM içe aktarma, soy ağacı araçları, araştırma araçları, rapor, ses kontrolü, teslim
-  assets/template/       Remotion video projesi şablonu
-  assets/example/        uydurma Örnek ailesi
-evals/                   `claude plugin eval` ile çalışan iki test senaryosu
-docs/                    bu sayfadaki görseller
+  SKILL.md               workflow (instructions read by Claude)
+  references/            research guide, regional archives, story and video guides, data formats
+  scripts/               e-Devlet and GEDCOM import, family tree tools, research tools, reporting, audio checks, delivery
+  assets/template/       Remotion video project template
+  assets/example/        fictional Örnek family
+evals/                   two test scenarios run with `claude plugin eval`
+docs/                    images used on this page
 ```
 
-## Sınırlar
+## Limitations
 
-- Bu bir araştırma yardımcısıdır, resmî bir soy kaydı değildir. Önemli bulguları raporda verilen kaynaklardan kendiniz kontrol edin.
-- Bazı arşivler (Library of Congress, Gallica, Devlet Arşivleri kataloğu) otomatik erişime kapalıdır. Skill bu arşivler için tarayıcıda açabileceğiniz bağlantılar verir.
-- Haritadaki sınırlar bugünün sınırlarıdır. Noktalı yollar temsilîdir; ailenin gerçek yolu belgelenmediyse anlatımda da böyle söylenir.
+- This is a research assistant, not an official genealogical record. Check important findings yourself against the sources cited in the report.
+- Some archives (Library of Congress, Gallica, the Turkish State Archives catalogue) restrict automated access. The skill provides links that you can open in a browser.
+- Map borders are present-day borders. Dotted routes are representative; if the family's actual route is undocumented, the narration says so.
 
-## Katkı
+## Contributing
 
-Hata bildirimlerine ve pull request'lere açığım. Özellikle şu konulardaki katkılar işe yarar:
-- başka bölgeler için arşiv kaynakları (`references/archives-by-region.md`)
-- farklı e-Devlet PDF düzenleri
-- başka diller için yerel sesler
+The upstream project welcomes bug reports and pull requests. Contributions in the following areas are especially useful:
+- archive sources for other regions (`references/archives-by-region.md`)
+- different e-Devlet PDF layouts
+- local voices for other languages
 
-Katkıda bulunurken gerçek aile verisi eklemeyin; örnekler uydurma olmalı.
+Do not include real family data in contributions; examples must be fictional.
 
-## Lisans
+## License
 
-Kod [MIT](LICENSE) lisanslıdır. Kullanılan üçüncü taraf bileşenlerin kendi lisansları vardır:
+The code is licensed under the [MIT](LICENSE) license. Third-party components have their own licenses:
 
-- **Remotion** kendi lisansıyla dağıtılır. Bireyler ve küçük ekipler için ücretsizdir; daha büyük şirketlerin şirket lisansı alması gerekir ([remotion.dev/license](https://www.remotion.dev/license)).
-- **yazgi-tts-1** Apache-2.0, **faster-whisper** MIT lisanslıdır. **Natural Earth** harita verisi kamu malıdır.
-- **Wikimedia Commons görselleri** kendi lisanslarıyla kullanılır. Her video, görsellerin yazarını ve lisansını ekranda ve kapanış künyesinde gösterir. Bu sayfadaki örnek karelerdeki fotoğraflar kamu malıdır:
-  - Selanik: Bain News Service
+- **Remotion** is distributed under its own license. It is free for individuals and small teams; larger companies require a company license ([remotion.dev/license](https://www.remotion.dev/license)).
+- **yazgi-tts-1** is licensed under Apache-2.0 and **faster-whisper** under MIT. **Natural Earth** map data is in the public domain.
+- **Wikimedia Commons images** are used under their respective licenses. Each video displays the author and license of the images on screen and in the closing credits. The photographs in the example frames on this page are in the public domain:
+  - Thessaloniki (Selanik): Bain News Service
   - Trabzon: Dmitri Ermakov
